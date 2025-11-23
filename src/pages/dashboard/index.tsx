@@ -104,7 +104,8 @@ const StaticDashboard: React.FC = () => {
           <StatCard
             title="Total Users"
             value={totalUsers}
-            onClick={() => navigate(paths.app.users.getHref())}
+            onClick={() => 
+              navigate(paths.app.users.getHref())}
             className="bg-gray-100"
           />
           <StatCard
