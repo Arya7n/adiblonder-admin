@@ -1,11 +1,15 @@
-import React from 'react';
+import React from "react";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: string;
   labelClassName?: string;
 }
 
-const Input: React.FC<InputProps> = ({ label, labelClassName = '', ...props }) => (
+const Input: React.FC<InputProps> = ({
+  label,
+  labelClassName = "",
+  ...props
+}) => (
   <div className="flex flex-col">
     <label className={`mb-1 font-semibold ${labelClassName}`}>{label}</label>
     <input

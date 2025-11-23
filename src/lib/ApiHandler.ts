@@ -27,6 +27,7 @@ export async function ApiHandler<T = any>({
       data,
       params,
       headers,
+      
     });
 
     return response as T;

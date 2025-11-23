@@ -38,6 +38,8 @@ const rawTimezones = [
   { name: "Pacific/Kiritimati", offset: 840, dstOffset: 0 }
 ];
 
+export { rawTimezones };
+
 const formatOffset = (minutes: number) => {
   const sign = minutes >= 0 ? '+' : '-';
   const abs = Math.abs(minutes);

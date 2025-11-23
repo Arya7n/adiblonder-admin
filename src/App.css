@@ -60,6 +60,51 @@
   border: 2px solid transparent;
   background-clip: content-box;
 }
+/* Hide scrollbar for Chrome, Safari, Opera */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none;    /* Firefox */
+}
+/* Sticky columns styles */
+.sticky-col {
+  position: sticky;
+  background: white; /* To cover content behind */
+  z-index: 3;        /* On top */
+}
+
+/* Individual sticky columns with increasing left offset */
+.sticky-col-1 {
+  left: 0;
+  min-width: 120px; /* adjust width as per your column */
+  border-right: 1px solid #ddd;
+}
+
+.sticky-col-2 {
+  left: 120px; /* width of first sticky column */
+  min-width: 150px;
+  border-right: 1px solid #ddd;
+}
+
+.sticky-col-3 {
+  left: 270px; /* sum of previous left + width */
+  min-width: 120px;
+  border-right: 1px solid #ddd;
+}
+
+/* Also make header cells sticky */
+.rd-table-header {
+  position: sticky !important;
+  top: 0;
+  z-index: 5;
+  background: white;
+}
+
+
 
 .input {
   @apply w-full p-2 border border-gray-300 rounded;

@@ -1,7 +1,7 @@
-import { Navigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import { paths } from '../../config/paths';
-import type { JSX } from 'react';
+import { Navigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import { paths } from "../../config/paths";
+import type { JSX } from "react";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user } = useAuth();

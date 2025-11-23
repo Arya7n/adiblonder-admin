@@ -1,70 +1,5 @@
-// // File: ui/modals/ConfirmationModal.tsx
-// import React from 'react';
-// import {
-//   Dialog,
-//   DialogContent,
-//   DialogFooter,
-//   DialogHeader,
-//   DialogTitle
-// } from '../ui/Dialog';
-// import Button from '../ui/Button';
-
-// interface ConfirmationModalProps {
-//   open: boolean;
-//   onClose: () => void;
-//   onConfirm: () => void;
-//   title: string;
-//   description?: string;
-//   confirmText?: string;
-//   cancelText?: string;
-// }
-
-// const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
-//   open,
-//   onClose,
-//   onConfirm,
-//   title,
-//   description,
-//   confirmText = 'Yes',
-//   cancelText = 'No'
-// }) => {
-//   if (!open) return null;
-//   return (
-//     <div
-//       style={{
-//         position: 'fixed',
-//         top: '30%',
-//         left: '30%',
-//         width: '300px',
-//         backgroundColor: 'white',
-//         border: '2px solid black',
-//         zIndex: 9999,
-//         padding: '20px',
-//       }}
-//     >
-//       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-//         <h3>{title}</h3>
-//         <button
-//           type="button"
-//           className="text-gray-400 hover:text-gray-600 dark:hover:text-white"
-//           onClick={onClose}
-//         >
-//           ✕
-//         </button>
-//       </div>
-//       {description && <p className="text-sm text-gray-600 dark:text-gray-300">{description}</p>}
-//       <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
-//         <Button onClick={onClose}>{cancelText}</Button>
-//         <Button onClick={onConfirm}>{confirmText}</Button>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default ConfirmationModal;
-
-import React from 'react'
-import Button from '../ui/Button';
+import React from "react";
+import Button from "../ui/Button";
 
 interface ConfirmationModalProps {
   open: boolean;
@@ -84,8 +19,8 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   onConfirm,
   title,
   description,
-  confirmText = 'Yes',
-  cancelText = 'No',
+  confirmText = "Yes",
+  cancelText = "No",
   loading = false,
   disableConfirm = false,
 }) => {
@@ -99,8 +34,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
           <h3 className="text-lg  font-semibold">{title}</h3>
           <span
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 cursor-pointer text-xl leading-none"
-          
+            className="text-gray-400 hover:text-red-600 cursor-pointer text-xl leading-none"
             aria-label="Close"
           >
             ✕
@@ -109,7 +43,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
 
         {/* Description */}
         {description && (
-          <p className="text-lg text-red-400 mb-4">{description}</p>
+          <p className="text-lg text-left text-gray-600 mb-4">{description}</p>
         )}
 
         {/* Footer */}
@@ -127,7 +61,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
             className="min-w-[80px]"
             disabled={disableConfirm || loading}
           >
-            {loading ? 'Processing...' : confirmText}
+            {loading ? "Processing..." : confirmText}
           </Button>
         </div>
       </div>

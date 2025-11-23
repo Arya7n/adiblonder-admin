@@ -5,8 +5,14 @@ import Login from "./login"
 import Dashboard from "./dashboard"
 import AddUserForm from "./add-users"
 import EditUserForm from "./edit-users"
-
+import Prompt from "./add-prompts"
 import ProtectedRoute from "../components/protect/ProtectedRoute"
+import PromptTable from "./prompt-list"
+import EditPrompt from "./edit-prompt"
+import UserDetails from "./user-details"
+import Tokens from "./tokens"
+import plans from "./plans"
+import AddPlans from "./add-plans"
+import EditPlans from "./edit-plans"
 
-
-export { Chat, AddUserForm, Users, Login, Dashboard, ChatPanel, EditUserForm, ProtectedRoute };
+export { Chat, AddUserForm, Users, Login, Dashboard, ChatPanel, EditUserForm, ProtectedRoute, Prompt, PromptTable, EditPrompt, UserDetails, Tokens, plans, AddPlans, EditPlans };

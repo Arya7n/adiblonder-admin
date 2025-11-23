@@ -1,6 +1,6 @@
 // File: components/ui/Dialog.tsx
-import { Dialog as HeadlessDialog, Transition } from '@headlessui/react';
-import { Fragment } from 'react';
+import { Dialog as HeadlessDialog, Transition } from "@headlessui/react";
+import { Fragment } from "react";
 
 interface DialogProps {
   open: boolean;
@@ -9,7 +9,7 @@ interface DialogProps {
 }
 
 export const Dialog = ({ open, onClose, children }: DialogProps) => {
-return (
+  return (
     <Transition appear show={open} as={Fragment}>
       <HeadlessDialog as="div" className="relative z-50" onClose={onClose}>
         <Transition.Child

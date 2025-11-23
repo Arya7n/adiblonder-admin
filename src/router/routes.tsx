@@ -1,7 +1,22 @@
 import Layout from "../layout/admin-Layout/layout";
 import { paths } from "../config/paths";
-import { AddUserForm, Chat, Dashboard, EditUserForm, Login, Users } from "../pages";
+import {
+  AddPlans,
+  AddUserForm,
+  Chat,
+  Dashboard,
+  EditPlans,
+  EditPrompt,
+  EditUserForm,
+  Login,
+  Prompt,
+  Tokens,
+  UserDetails,
+  Users,
+} from "../pages";
 import { Navigate } from "react-router-dom";
+import PromptTable from "../pages/prompt-list";
+import Plans from "../pages/plans";
 
 const routes = [
   {
@@ -16,25 +31,60 @@ const routes = [
     path: paths.app.root.path,
     element: (
       // <ProtectedRoute>
-        <Layout />
+      <Layout />
       // </ProtectedRoute>
     ),
     children: [
       {
         path: paths.app.dashboard.path,
-        element: <Dashboard />
+        element: <Dashboard />,
       },
       {
         path: paths.app.users.path,
-        element: <Users />
+        element: <Users />,
+      },
+
+      {
+        path: paths.app.tokens.path,
+        element: <Tokens />,
       },
       {
+        path: paths.app.plans.root.path,
+        element: <Plans />,
+      },
+      {
+        path: paths.app.plans.addPlans.path,
+        element: <AddPlans />,
+      },
+      {
+        path: paths.app.plans.editPlans.path,
+        element: <EditPlans />,
+      },
+
+      {
+        path: paths.app.prompt.root.path,
+        element: <PromptTable />,
+      },
+      {
+        path: paths.app.prompt.addPrompt.path,
+        element: <Prompt />,
+      },
+      {
+        path: paths.app.prompt.editPrompt.path,
+        element: <EditPrompt />,
+      },
+
+      {
         path: paths.app.addUser.path,
-        element: <AddUserForm />
+        element: <AddUserForm />,
+      },
+      {
+        path: paths.app.userDetails.path,
+        element: <UserDetails />,
       },
       {
         path: paths.app.editUser.path,
-        element: <EditUserForm />
+        element: <EditUserForm />,
       },
       {
         path: paths.app.chats.root.path,
@@ -46,10 +96,10 @@ const routes = [
           },
         ],
       },
-    ]
+    ],
   },
   {
-    path: '*',
+    path: "*",
     element: <Navigate to={paths.auth.login.path} />,
   },
 ];

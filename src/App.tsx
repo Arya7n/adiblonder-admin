@@ -30,10 +30,11 @@
 // }
 
 // export default App;
-
 import { BrowserRouter as Router, useRoutes } from 'react-router-dom';
 import routes from './router/routes';
 import { AuthProvider } from './context/AuthContext';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function AppRoutes() {
   const element = useRoutes(routes);
@@ -42,11 +43,12 @@ function AppRoutes() {
 
 function App() {
   return (
-  <AuthProvider>
     <Router>
-      <AppRoutes />
+      <AuthProvider>
+        <AppRoutes />
+        <ToastContainer position="top-right" autoClose={3000} />
+      </AuthProvider>
     </Router>
-    </AuthProvider>
   );
 }
 

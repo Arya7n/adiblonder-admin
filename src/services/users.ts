@@ -1,10 +1,9 @@
 import { ApiHandler, type RequestMethod } from "../lib/ApiHandler"
-
 export const getAllUsers = async ({ url = "/admin/users", method = "GET", page = 1, limit=10, search ="", chatSidebar = false})=>{
    try{
-    const payload = { 
+    const payload = {
         method : method as RequestMethod,
-        url : url, 
+        url : url,
         params : { page, limit, search, chatSidebar }
     }
     const response = await ApiHandler(payload)
@@ -13,7 +12,6 @@ export const getAllUsers = async ({ url = "/admin/users", method = "GET", page =
     throw error
    }
 }
-
 export const getUserById = async (id: string) => {
   try {
     const payload = {
@@ -26,7 +24,6 @@ export const getUserById = async (id: string) => {
     throw error;
   }
 };
-
 export const login = async (email: string, password: string) => {
   try {
     const payload = {
@@ -40,8 +37,6 @@ export const login = async (email: string, password: string) => {
     throw error;
   }
 };
-
-
 export const logout = async () => {
   try {
     const payload = {
@@ -54,3 +49,17 @@ export const logout = async () => {
     throw error;
   }
 };
+
+export const toggleAiResponse = async ({ userId = "", status = true }) => {
+  try {
+    const payload = {
+      method: "PUT" as RequestMethod,
+      url: `/admin/users/${userId}/update`,
+      data: { ai_response_enabled : status }
+    };
+    const response = await ApiHandler(payload);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+}

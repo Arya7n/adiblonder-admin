@@ -14,15 +14,53 @@ export const paths = {
   app: {
     root: {
       path: '/admin',
-      getHref: () => '/admin',
+      getHref: () => '/admin/',
     },
     dashboard: {
-      path: '',
-      getHref: () => '/admin',
+      path: 'dashboard',
+      getHref: () => '/admin/dashboard',
     },
     users: {
       path: 'users',
       getHref: () => '/admin/users',
+    },
+    tokens: {
+      path: 'tokens',
+      getHref: () => '/admin/tokens',
+    },
+    plans: {
+      root: {
+      path: 'plans',
+      getHref: () => '/admin/plans',
+    },
+    addPlans: {
+     path: 'plans/add',
+      getHref: () => '/admin/plans/add',
+    },
+    editPlans: {
+      path: 'plans/edit/:planId',
+      getHref: (id: string) => `/admin/plans/edit/${id}`,
+  },
+},
+
+    userDetails :{
+      path: 'user-details/:id',
+      getHref: (id : any) => `/admin/user-details/${id}`,
+    },
+    prompt : {
+      root : {
+        path : 'prompt',
+        getHref : () => '/admin/prompt',
+      },
+     
+      addPrompt : {
+        path: 'prompt/add',
+        getHref: () => '/admin/prompt/add',
+      },
+      editPrompt : {
+        path: 'prompt/edit/:id',
+        getHref: (id : string) => `/admin/prompt/edit/${id}`,
+      }
     },
     addUser : {
       path:'users/add-user',
